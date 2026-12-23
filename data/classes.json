@@ -1,0 +1,31 @@
+[
+  {
+    "id": "warrior",
+    "nameKey": "class.warrior.name",
+    "spriteId": "hero",
+    "battleSpriteId": "hero_back",
+    "stats": { "hp": 20, "ac": 15, "str": 14, "int": 8, "wis": 10, "con": 14 },
+    "combat": { "atkBonus": 4, "damage": "1d8+2" },
+    "resource": { "nameKey": "ui.stat.stamina", "max": 3 },
+    "skillMenuKey": "ui.menu.skills",
+    "skills": [
+      {
+        "id": "power_strike",
+        "nameKey": "skill.power_strike.name",
+        "descKey": "skill.power_strike.desc",
+        "cost": 1,
+        "effect": { "type": "attack", "diceMultiplier": 2 }
+      },
+      {
+        "id": "guard",
+        "nameKey": "skill.guard.name",
+        "descKey": "skill.guard.desc",
+        "cost": 0,
+        "effect": { "type": "guard", "acBonus": 2 }
+      }
+    ],
+    "tameableTypes": ["beast"],
+    "startingGold": 20,
+    "startingItems": { "potion_minor": 2, "binding_rune": 2 }
+  }
+]

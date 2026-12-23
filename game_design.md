@@ -39,6 +39,31 @@ To keep the UI clean and readable, the ruleset uses 4 core attributes:
   - _Poisoned_: Takes damage at the end of each turn.
   - _Guarded_: `+2` or `+3` AC for 1 turn.
 
+### Turn Order & Companion
+
+- Each round resolves in this order: hero, active companion, enemy.
+- The active companion attacks automatically, whatever action the hero takes.
+- The enemy targets the hero or the companion at random (50% each).
+
+### Fleeing & Encounters
+
+- **Flee:** `1d20 + STR modifier >= 10` (`fleeDC`). A failure loses the hero's action.
+- **Encounters:** 15% chance per step on an encounter tile (`encounterChance`).
+
+### Progression
+
+- **Level-up:** costs `50 XP x current level`. Leftover XP carries over.
+- **Each level:** `+5` maximum and current HP. **Every 2 levels:** `+1` to hit.
+
+### Hero Defeat
+
+- At `0` HP the hero wakes at the village inn, fully rested, and loses half their gold (rounded down).
+- Tamed monsters that died in that battle stay dead.
+
+### Saving
+
+- The game saves only when the player chooses _Salva_ in the menu. There is no autosave.
+
 ---
 
 ## 4. Starter Classes & Expansion
@@ -50,6 +75,12 @@ Classes are defined in data files so future classes (Rogue, Ranger, Bard) can be
 | **Warrior** (`warrior`) | Tank / Melee   | 20 HP / AC 15 | None (Stamina opt.) | _Power Strike_, _Guard_       | **Beasts** (`beast`)                                   |
 | **Mage** (`mage`)       | DPS / Control  | 12 HP / AC 11 | 3 Spell Slots       | _Magic Missile_, _Sleep_      | **Elementals / Constructs** (`construct`, `elemental`) |
 | **Cleric** (`cleric`)   | Heal / Support | 16 HP / AC 13 | 2 Spell Slots       | _Cure Wounds_, _Sacred Flame_ | **Undead** (`undead`)                                  |
+
+### Warrior Skills
+
+- **Stamina:** 3 points, restored by a Long Rest.
+- **Power Strike:** costs 1 Stamina and doubles the weapon dice.
+- **Guard:** free, `+2` AC until the hero's next turn.
 
 ---
 
@@ -80,6 +111,13 @@ $$\text{Roll} = 1\text{d}20 + \text{HP Bonus} + \text{Status Bonus}$$
   - Monster HP $\le 25\%$: `+6`
 - **Status Bonus:**
   - Monster is _Stunned_ or _Asleep_: `+5`
+
+### Pact Outcome
+
+- A pact blocked by monster type or full capacity uses neither the rune nor the turn.
+- A successful pact ends the battle without XP, gold or loot. The monster keeps its current HP.
+- It becomes the active companion if there is none. Otherwise it goes to the Sanctuary.
+- The player picks the active companion, or none, at the Sanctuary.
 
 ### Permadeath
 

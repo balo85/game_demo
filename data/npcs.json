@@ -1,0 +1,34 @@
+[
+  {
+    "id": "npc_innkeeper",
+    "nameKey": "npc.innkeeper.name",
+    "role": "innkeeper",
+    "spriteId": "spr_npc_innkeeper",
+    "position": { "mapId": "village_hub", "x": 4, "y": 5 },
+    "dialogKeys": { "greeting": "npc.innkeeper.greeting", "farewell": "npc.innkeeper.farewell" }
+  },
+  {
+    "id": "npc_merchant_bram",
+    "nameKey": "npc.merchant_bram.name",
+    "role": "merchant",
+    "spriteId": "spr_npc_merchant",
+    "position": { "mapId": "village_hub", "x": 12, "y": 5 },
+    "dialogKeys": { "greeting": "npc.merchant_bram.greeting", "farewell": "npc.merchant_bram.farewell" },
+    "shopInventory": [
+      { "itemId": "potion_minor", "stock": -1 },
+      { "itemId": "binding_rune", "stock": -1 }
+    ]
+  },
+  {
+    "id": "npc_sanctuary_keeper",
+    "nameKey": "npc.sanctuary_keeper.name",
+    "role": "sanctuary",
+    "spriteId": "spr_npc_keeper",
+    "position": { "mapId": "village_hub", "x": 15, "y": 12 },
+    "dialogKeys": {
+      "greeting": "npc.sanctuary_keeper.greeting",
+      "empty": "npc.sanctuary_keeper.empty",
+      "farewell": "npc.sanctuary_keeper.farewell"
+    }
+  }
+]

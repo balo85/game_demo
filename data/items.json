@@ -1,0 +1,22 @@
+[
+  {
+    "id": "potion_minor",
+    "nameKey": "item.potion_minor.name",
+    "descKey": "item.potion_minor.desc",
+    "category": "healing",
+    "price": 10,
+    "consumable": true,
+    "usableIn": ["battle", "field"],
+    "effect": { "type": "heal", "amount": "2d4+2" }
+  },
+  {
+    "id": "binding_rune",
+    "nameKey": "item.binding_rune.name",
+    "descKey": "item.binding_rune.desc",
+    "category": "taming",
+    "price": 15,
+    "consumable": true,
+    "usableIn": ["battle"],
+    "effect": { "type": "attempt_tame", "bonus": 0 }
+  }
+]

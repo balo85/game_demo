@@ -1,0 +1,69 @@
+{
+  "tiles": {
+    ".": { "sprites": ["tile_grass"] },
+    ",": { "sprites": ["tile_flower"] },
+    ":": { "sprites": ["tile_path"] },
+    "\"": { "sprites": ["tile_tall_grass"], "encounter": true },
+    "#": { "sprites": ["tile_tree"], "solid": true },
+    "~": { "sprites": ["tile_water_1", "tile_water_2"], "solid": true },
+    "F": { "sprites": ["tile_fence"], "solid": true },
+    "R": { "sprites": ["tile_roof"], "solid": true },
+    "W": { "sprites": ["tile_wall"], "solid": true },
+    "D": { "sprites": ["tile_door"], "solid": true },
+    "I": { "sprites": ["tile_sign_inn"], "solid": true },
+    "M": { "sprites": ["tile_sign_shop"], "solid": true },
+    "S": { "sprites": ["tile_sign_sanctuary"], "solid": true }
+  },
+  "maps": [
+    {
+      "id": "village_hub",
+      "nameKey": "map.village_hub",
+      "rows": [
+        "####################",
+        "#....,.............#",
+        "#.RRRR....RRRR..,..#",
+        "#.RRRR....RRRR.....#",
+        "#.WIDW.,..WMDW.....#",
+        "#...:.......:..~~~.#",
+        "#...:.......:.~~~~~#",
+        "#...:::::::::.~~~~~#",
+        "#.,.....:......~~~.#",
+        "#.......:....RRRR..#",
+        "#..FFFF.:....RRRR..#",
+        "#..F,,F.:....WSDW..#",
+        "#..FFFF.:......:...#",
+        "#.......::::::::...#",
+        "#.,.....:.......,..#",
+        "########:###########"
+      ],
+      "exits": [{ "x": 8, "y": 15, "to": { "mapId": "tall_grass", "x": 8, "y": 1, "facing": "down" } }]
+    },
+    {
+      "id": "tall_grass",
+      "nameKey": "map.tall_grass",
+      "rows": [
+        "########:###########",
+        "#.......:......,...#",
+        "#..,....:..........#",
+        "#.\"\"\"\"..::..\"\"\"\"\"..#",
+        "#.\"\"\"\"\"..:.\"\"\"\"\"\"\".#",
+        "#.\"\"\"\"\"..:.\"\"\"\"\"\"\".#",
+        "#..\"\"\"...:..\"\"\"\"\"..#",
+        "#........:.........#",
+        "###...::::....,..###",
+        "#.....:.......\"\"\"..#",
+        "#.\"\"\"\":....\"\"\"\"\"\"\".#",
+        "#\"\"\"\"\"\"\"\"\"\"\"\"##\"\"\".#",
+        "#\"\"\"##\"\"\"\"\"\"\"##\"\"\".#",
+        "#.\"\"\"\"\"\"~~~\"\"\"\"\"\"..#",
+        "#..\"\"\"\"~~~~~\"\"\"\"...#",
+        "####################"
+      ],
+      "exits": [{ "x": 8, "y": 0, "to": { "mapId": "village_hub", "x": 8, "y": 14, "facing": "up" } }],
+      "encounters": [
+        { "monsterId": "wolf", "weight": 3 },
+        { "monsterId": "boar", "weight": 2 }
+      ]
+    }
+  ]
+}

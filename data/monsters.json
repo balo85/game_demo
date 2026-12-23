@@ -1,0 +1,30 @@
+[
+  {
+    "id": "wolf",
+    "nameKey": "monster.wolf.name",
+    "type": "beast",
+    "spriteId": "spr_wolf",
+    "stats": { "hp": 12, "ac": 12, "str": 12, "int": 3, "wis": 12, "con": 12 },
+    "combat": { "atkBonus": 4, "damage": "1d6+1", "skills": [] },
+    "taming": { "tameable": true, "recruitDC": 13 },
+    "rewards": {
+      "xp": 15,
+      "gold": 6,
+      "lootTable": [{ "itemId": "potion_minor", "chance": 0.2 }]
+    }
+  },
+  {
+    "id": "boar",
+    "nameKey": "monster.boar.name",
+    "type": "beast",
+    "spriteId": "spr_boar",
+    "stats": { "hp": 18, "ac": 11, "str": 14, "int": 2, "wis": 8, "con": 14 },
+    "combat": { "atkBonus": 3, "damage": "1d8+1", "skills": [] },
+    "taming": { "tameable": true, "recruitDC": 15 },
+    "rewards": {
+      "xp": 25,
+      "gold": 10,
+      "lootTable": [{ "itemId": "binding_rune", "chance": 0.2 }]
+    }
+  }
+]

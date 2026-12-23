@@ -72,7 +72,14 @@ export function createHero(cls) {
     beasts: [],
     activeUid: null,
     nextUid: 1,
+    bestiary: {},
   };
+}
+
+// Counts how often each monster was seen, defeated or tamed. A monster is known once seen.
+export function recordBestiary(hero, monsterId, field) {
+  hero.bestiary[monsterId] ??= { seen: 0, defeated: 0, tamed: 0 };
+  hero.bestiary[monsterId][field] += 1;
 }
 
 export function heroStats(hero, cls, config) {
@@ -161,6 +168,7 @@ export function rollEncounter(rng, chance, table) {
 // `world` is { hero, cls, config, monsters, items }, the last two indexed by id.
 export function createBattle(world, monsterId) {
   const monster = world.monsters[monsterId];
+  recordBestiary(world.hero, monsterId, 'seen');
   return {
     ...world,
     monster,
@@ -254,6 +262,7 @@ function hitEnemy(battle, who, result, rng, events, skillId = null) {
 function win(battle, rng, events) {
   const { hero, cls, config, monster } = battle;
   battle.outcome = 'won';
+  recordBestiary(hero, monster.id, 'defeated');
   const { xp, gold, lootTable = [] } = monster.rewards;
   hero.gold += gold;
   const loot = lootTable.filter((l) => rng() < l.chance).map((l) => l.itemId);
@@ -281,6 +290,7 @@ function attemptTame(battle, item, rng, events) {
     event.stored = activeBeast(hero) !== null;
     if (!event.stored) hero.activeUid = beast.uid;
     battle.outcome = 'tamed';
+    recordBestiary(hero, monster.id, 'tamed');
   }
   events.push(event);
   return null;

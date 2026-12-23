@@ -1,11 +1,13 @@
 import { t } from './i18n.js';
-import { TILE, WIDTH, HEIGHT } from './renderer.js';
+import { WIDTH, HEIGHT } from './renderer.js';
 import { DialogScene, Menu } from './ui.js';
+import { openOptions } from './options.js';
 import { OverworldScene } from './overworld.js';
 
 export class TitleScene {
   constructor(game) {
     this.opaque = true;
+    this.music = 'title';
     this.game = game;
     const { status, data } = game.loadSave();
     this.notice = status === 'corrupt' || status === 'newer' ? t(`ui.title.save_${status}`)
@@ -20,6 +22,7 @@ export class TitleScene {
         },
       });
     }
+    entries.push({ label: t('ui.menu.options'), action: () => openOptions(game) });
     this.menu = new Menu(entries);
   }
 
@@ -31,22 +34,23 @@ export class TitleScene {
   }
 
   update() {
+    if (this.notice) {
+      this.game.push(new DialogScene(this.game, { pages: [this.notice] }));
+      this.notice = '';
+      return;
+    }
     this.menu.update(this.game);
   }
 
   draw(r, active) {
-    const { time } = this.game;
-    for (let x = 0; x < WIDTH; x += TILE) {
-      r.sprite('tile_tall_grass', x, 76);
-    }
-    r.sprite('spr_wolf', 112, 46);
-    r.sprite('hero_back', 10, 50);
-    r.die(80, 66, 20, { highlight: Math.floor(time * 2) % 4 === 0 });
-    r.text(t('ui.title'), WIDTH / 2, 9, { align: 'center', scale: 2 });
-    r.text(t('ui.title.subtitle'), WIDTH / 2, 29, { align: 'center', color: 1 });
+    r.sprite('bg_meadow', 0, 0);
+    r.sprite('spr_wolf', 106, 48);
+    r.sprite('hero_front', 8, 34);
+    r.die(80, 64, 20, { highlight: Math.floor(this.game.time) % 3 === 0 });
+    r.outlined(t('ui.title'), WIDTH / 2, 7, '#f8d048', { align: 'center', scale: 2 });
+    r.outlined(t('ui.title.subtitle'), WIDTH / 2, 26, 3, { align: 'center' });
     r.box(0, 92, WIDTH, HEIGHT - 92);
-    if (this.notice) r.paragraph(this.notice, 8, 98, WIDTH - 16);
-    this.menu.draw(this.game, r, { x: 44, y: this.notice ? 119 : 100, columnWidth: 84, rowHeight: this.notice ? 11 : 13, active });
-    if (!this.notice) r.text(t('ui.title.controls'), WIDTH / 2, 130, { align: 'center', color: 1 });
+    this.menu.draw(this.game, r, { x: 44, y: 98, columnWidth: 84, rowHeight: 11, active });
+    r.text(t('ui.title.controls'), WIDTH / 2, 132, { align: 'center', color: 1 });
   }
 }

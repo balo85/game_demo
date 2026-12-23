@@ -49,7 +49,7 @@ export class Menu {
       const ex = x + (i % this.columns) * columnWidth;
       const ey = y + row * rowHeight;
       if (active && i === this.index) r.cursor(ex, ey);
-      const color = entry.disabled ? 1 : 0;
+      const color = entry.disabled ? '#8890a0' : 0;
       r.text(entry.label, ex + 7, ey, { color });
       if (entry.right) r.text(entry.right, ex + columnWidth - 2, ey, { align: 'right', color });
       if (active) r.hit(ex, ey - 2, columnWidth, rowHeight, () => this.choose(game, i));

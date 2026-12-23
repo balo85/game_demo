@@ -19,33 +19,23 @@
     "menu.tame": "Tame",
     "menu.flee": "Flee",
     "menu.pause": "Menu",
-    "menu.status": "Status",
     "menu.save": "Save",
-    "menu.sound_on": "Sound: on",
-    "menu.sound_off": "Sound: off",
     "menu.close": "Close",
     "menu.yes": "Yes",
     "menu.no": "No",
     "menu.target": "On whom?",
     "menu.empty": "Nothing to use.",
-    "menu.status_desc": "Your hero and their creatures.",
-    "menu.items_desc": "Use the items in your bag.",
     "menu.save_desc": "Save the game. There is no autosave.",
-    "menu.sound_desc": "Turn sounds on or off.",
     "menu.close_desc": "Back to exploring.",
     "stat.level": "Lv{n}",
     "stat.hp": "HP {hp}/{max}",
     "stat.stamina": "Stamina",
-    "stat.resource": "{name} {n}/{max}",
     "stat.ac": "AC {n}",
-    "stat.attack": "Attack +{bonus}, {damage}",
     "stat.xp": "XP {xp}/{next}",
     "stat.gold": "{n} gold",
     "stat.gold_short": "{n} gp",
     "stat.count": "x{n}",
     "stat.creatures": "Creatures {n}/{max}",
-    "stat.active": "at your side",
-    "stat.sanctuary": "in the Sanctuary",
     "msg.saved": "Game saved.",
     "msg.save_failed": "Could not save: the browser blocks storage.",
     "msg.appears": "{monster} appears!",
@@ -101,23 +91,94 @@
     "aria.right": "Right",
     "aria.confirm": "Confirm",
     "aria.cancel": "Cancel or open the menu",
-    "aria.screen": "Game screen"
+    "aria.screen": "Game screen",
+    "menu.character": "Character",
+    "menu.character_desc": "Stats, equipment, bag and skills.",
+    "menu.bestiary": "Bestiary",
+    "menu.bestiary_desc": "The creatures you have met.",
+    "menu.options": "Options",
+    "menu.options_desc": "Speed, music and sounds.",
+    "menu.speed": "Speed",
+    "menu.speed_desc": "Game speed. Shortcut: V, in battle too.",
+    "menu.music": "Music",
+    "menu.music_desc": "Turn the soundtrack on or off.",
+    "menu.sound": "Sounds",
+    "menu.sound_desc": "Turn sound effects on or off.",
+    "menu.speed_value": "{n}x",
+    "stat.str": "Str",
+    "stat.int": "Int",
+    "stat.wis": "Wis",
+    "stat.con": "Con",
+    "stat.attack_short": "Atk+{bonus}",
+    "stat.attack_full": "Atk +{bonus} {damage}",
+    "stat.tame_dc": "Pact DC {n}",
+    "stat.hp_max": "HP {n}",
+    "stat.seen": "Seen {n}",
+    "stat.defeated": "Beaten {n}",
+    "stat.tamed": "Pacts {n}",
+    "stat.found": "Found {n}/{max}",
+    "stat.unknown": "???",
+    "stat.number": "No.{n} {name}",
+    "sheet.empty": "Empty",
+    "sheet.empty_desc": "There is room for another item here.",
+    "sheet.companion_none": "No companion",
+    "sheet.companion_none_desc": "Make a pact or visit the Sanctuary.",
+    "sheet.companion_desc": "HP {hp}/{max}. Creatures {n}/{cap}. Enter: open its entry.",
+    "bestiary.habitat": "Habitat",
+    "bestiary.society": "Society",
+    "bestiary.curiosity": "Trivia",
+    "bestiary.unknown_desc": "You have not met this creature yet.",
+    "msg.bestiary_new": "New creature in the Bestiary!"
   },
-  "type": { "beast": "Beast", "undead": "Undead", "construct": "Construct", "elemental": "Elemental" },
-  "class": { "warrior": { "name": "Warrior" } },
+  "type": {
+    "beast": "Beast",
+    "undead": "Undead",
+    "construct": "Construct",
+    "elemental": "Elemental"
+  },
+  "class": {
+    "warrior": {
+      "name": "Warrior"
+    }
+  },
   "skill": {
-    "power_strike": { "name": "Power Strike", "desc": "Doubles the damage dice. Costs 1 Stamina." },
-    "guard": { "name": "Guard", "desc": "+2 AC until your next turn. Free." }
+    "power_strike": {
+      "name": "Power Strike",
+      "desc": "Doubles the damage dice. Costs 1 Stamina."
+    },
+    "guard": {
+      "name": "Guard",
+      "desc": "+2 AC until your next turn. Free."
+    }
   },
-  "monster": { "wolf": { "name": "Wolf" }, "boar": { "name": "Boar" } },
+  "monster": {
+    "wolf": {
+      "name": "Wolf",
+      "habitat": "Forests, mountains and tundra. Near the village it hunts in the tall grass, where it can approach unseen.",
+      "society": "The pack is a family: two parents and their young of different years. They hunt, play and raise the pups together.",
+      "curiosity": "It howls to find its pack. In open country a howl can be heard more than 10 km away."
+    },
+    "boar": {
+      "name": "Boar",
+      "habitat": "Oak woods and thick scrub, always near water. It digs with its snout in search of acorns and roots.",
+      "society": "Females live in groups with their young. Adult males live alone and join the group in winter.",
+      "curiosity": "Piglets are born striped to hide in the woods. Adults roll in mud to get rid of parasites."
+    }
+  },
   "item": {
-    "potion_minor": { "name": "Potion", "desc": "Restores 2d4+2 HP to you or your creature." },
+    "potion_minor": {
+      "name": "Potion",
+      "desc": "Restores 2d4+2 HP to you or your creature."
+    },
     "binding_rune": {
       "name": "Binding Rune",
       "desc": "Binds a wounded creature that suits your class."
     }
   },
-  "map": { "village_hub": "Village", "tall_grass": "Tall Grass" },
+  "map": {
+    "village_hub": "Village",
+    "tall_grass": "Tall Grass"
+  },
   "npc": {
     "innkeeper": {
       "name": "Marta the Innkeeper",
@@ -134,6 +195,20 @@
       "greeting": "Who will you take with you?",
       "empty": "The Sanctuary is empty. Wounded beasts accept a pact more easily.",
       "farewell": "Treat them well: they have no second life."
+    }
+  },
+  "equipment": {
+    "long_sword": {
+      "name": "Long sword",
+      "desc": "Your weapon. Attack +{bonus}, damage {damage}."
+    },
+    "chain_mail": {
+      "name": "Chain mail",
+      "desc": "With the shield it gives you AC {ac}."
+    },
+    "shield": {
+      "name": "Heraldic shield",
+      "desc": "With the mail it gives you AC {ac}."
     }
   }
 }

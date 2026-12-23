@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { hasGlyph, wrapText } from '../src/font.js';
 import { lookup } from '../src/i18n.js';
-import { createValidator, load, save } from '../src/storage.js';
+import { createValidator, load, loadSettings, save, saveSettings } from '../src/storage.js';
 import { createHero } from '../src/rules.js';
+import { parseNotes } from '../src/audio.js';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -32,9 +33,9 @@ test('the font covers every character in the locales', () => {
 
 test('battle messages and descriptions fit two lines with the longest values', () => {
   const long = { who: 'Guerriero', target: 'Cinghiale alleato', monster: 'Cinghiale', skill: 'Colpo Potente',
-    item: 'Runa del Patto', name: 'Vigore', type: 'Elementale', total: 28, ac: 17, dc: 15, damage: 34, bonus: 11, n: 12, max: 10, xp: 25, gold: 10, level: 10, hp: 65 };
+    item: 'Runa del Patto', name: 'Vigore', type: 'Elementale', total: 28, ac: 17, dc: 15, damage: 34, bonus: 11, n: 12, max: 10, xp: 25, gold: 10, level: 10, hp: 65, cap: 10 };
   for (const [key, text] of [...flatten(it), ...flatten(en)]) {
-    if (!/^(ui\.msg|skill\.|item\.)/.test(key)) continue;
+    if (!/^(ui\.msg|ui\.sheet|skill\.|item\.|equipment\.)/.test(key)) continue;
     const lines = wrapText(text.replace(/\{(\w+)\}/g, (all, k) => long[k] ?? all), 146);
     assert.ok(lines.length <= 2, `${key}: ${lines.join(' | ')}`);
   }
@@ -57,7 +58,7 @@ test('translation keys used in code and data exist', () => {
 test('maps are rectangular, closed and reference existing data', () => {
   const maps = byId(data.maps.maps);
   const monsters = byId(data.monsters);
-  for (const tile of Object.values(data.maps.tiles)) tile.sprites.forEach((s) => assert.ok(data.sprites[s], s));
+  for (const tile of Object.values(data.maps.tiles)) tile.sprites.forEach((s) => assert.ok(data.sprites.sprites[s], s));
   for (const map of data.maps.maps) {
     const width = map.rows[0].length;
     map.rows.forEach((row, y) => {
@@ -73,7 +74,7 @@ test('maps are rectangular, closed and reference existing data', () => {
     for (const e of map.encounters ?? []) assert.ok(monsters[e.monsterId]);
   }
   for (const n of data.npcs) {
-    assert.ok(data.sprites[n.spriteId]);
+    assert.ok(data.sprites.sprites[n.spriteId]);
     assert.ok(!data.maps.tiles[maps[n.position.mapId].rows[n.position.y][n.position.x]].solid, n.id);
   }
 });
@@ -103,4 +104,56 @@ test('save round trip, backup and refusal of newer or broken saves', () => {
   assert.equal(load(store, valid).status, 'newer');
   assert.equal(load(memory({ [key]: JSON.stringify({ version: 1, ...state(-3) }) }), valid).status, 'corrupt');
   assert.equal(save({ getItem: () => null, setItem: () => { throw new Error('quota'); } }, state(1)), false);
+});
+
+test('version 1 saves gain a bestiary from the tamed beasts', () => {
+  const old = state(5);
+  delete old.hero.bestiary;
+  old.hero.beasts = [{ uid: 1, monsterId: 'wolf', hp: 4 }];
+  old.hero.activeUid = 1;
+  const result = load(memory({ 'd20-taming.save': JSON.stringify({ version: 1, ...old }) }), valid);
+  assert.equal(result.status, 'ok');
+  assert.deepEqual(result.data.hero.bestiary, { wolf: { seen: 1, defeated: 0, tamed: 1 } });
+});
+
+test('settings fall back to defaults and survive a round trip', () => {
+  const store = memory();
+  assert.deepEqual(loadSettings(store), { speed: 1, music: true, sound: true });
+  saveSettings(store, { speed: 2, music: false, sound: true });
+  assert.deepEqual(loadSettings(store), { speed: 2, music: false, sound: true });
+  assert.equal(loadSettings(memory({ 'd20-taming.settings': '{"speed":99}' })).speed, 1);
+});
+
+test('sprites are rectangular, use the palette and cover every reference', () => {
+  const { palette, sprites } = data.sprites;
+  for (const [id, rows] of Object.entries(sprites)) {
+    for (const row of rows) {
+      assert.equal(row.length, rows[0].length, id);
+      for (const c of row) assert.ok(c === '.' || palette[c], `${id}: ${c}`);
+    }
+  }
+  JSON.stringify([data.classes, data.monsters, data.items, data.npcs, data.maps], (k, v) => {
+    if (/(sprite|icon|portrait|habitat|Background)Id$/i.test(k) && v !== 'hero') assert.ok(sprites[v], `${k}: ${v}`);
+    return v;
+  });
+});
+
+test('bestiary lore exists in both locales and fits its page', () => {
+  for (const tree of [it, en]) {
+    for (const m of data.monsters) {
+      for (const key of [m.habitatKey, m.societyKey, m.curiosityKey]) {
+        const lines = wrapText(lookup(tree, key), 146);
+        assert.ok(lines.length <= 5, `${key}: ${lines.join(' | ')}`);
+      }
+    }
+  }
+});
+
+test('music channels of a track have the same length, so loops stay in sync', () => {
+  const music = json('data/music.json');
+  for (const map of data.maps.maps) assert.ok(music[map.music], map.id);
+  for (const [id, track] of Object.entries(music)) {
+    const lengths = track.channels.map((c) => parseNotes(c.notes).reduce((sum, n) => sum + n.steps, 0));
+    assert.equal(new Set(lengths).size, 1, `${id}: ${lengths}`);
+  }
 });

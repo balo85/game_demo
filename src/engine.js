@@ -1,9 +1,10 @@
 import { Audio } from './audio.js';
 import { setStrings, t } from './i18n.js';
 import { Input } from './input.js';
-import { Renderer } from './renderer.js';
+import { textWidth } from './font.js';
+import { Renderer, WIDTH } from './renderer.js';
 import { createHero, createRng } from './rules.js';
-import { createValidator, load, save } from './storage.js';
+import { createValidator, load, loadSettings, save, saveSettings, SPEEDS } from './storage.js';
 import { TitleScene } from './title.js';
 
 const byId = (list) => Object.fromEntries(list.map((entry) => [entry.id, entry]));
@@ -23,6 +24,9 @@ class Game {
     this.maps = { ...byId(maps.maps), tiles: maps.tiles };
     this.scenes = [];
     this.time = 0;
+    this.toast = null;
+    this.settings = loadSettings(localStorage);
+    this.applySettings();
     this.hero = null;
     this.position = null;
     this.isValidSave = createValidator({
@@ -32,6 +36,25 @@ class Game {
       maps: byId(maps.maps),
       isWalkable: (...args) => this.isWalkable(...args),
     });
+  }
+
+  applySettings() {
+    this.audio.enabled = this.settings.sound;
+    this.audio.setMusicEnabled(this.settings.music);
+  }
+
+  changeSetting(name, value) {
+    this.settings[name] = value;
+    this.applySettings();
+    saveSettings(localStorage, this.settings);
+  }
+
+  cycleSpeed() {
+    this.changeSetting('speed', SPEEDS[(SPEEDS.indexOf(this.settings.speed) + 1) % SPEEDS.length]);
+  }
+
+  get speedLabel() {
+    return t('ui.menu.speed_value', { n: this.settings.speed });
   }
 
   // What the rules need: the hero plus the data that describes them.
@@ -87,9 +110,16 @@ class Game {
     this.position = position;
   }
 
-  frame(dt) {
+  frame(realDt) {
+    const dt = realDt * this.settings.speed;
     this.time += dt;
     this.input.poll();
+    if (this.toast && (this.toast.time -= realDt) <= 0) this.toast = null;
+    if (this.input.pressed === 'speed') {
+      this.cycleSpeed();
+      this.scene.refresh?.();
+      this.toast = { text: `${t('ui.menu.speed')} ${this.speedLabel}`, time: 1.2 };
+    }
     const { tap } = this.input;
     const target = tap && this.renderer.hitAt(tap.x, tap.y);
     if (target) target.action();
@@ -97,6 +127,7 @@ class Game {
       if (tap && !this.renderer.hits.length) this.input.pressed ??= 'a';
       this.scene.update(dt);
     }
+    this.audio.playMusic(this.scenes.findLast((s) => s.music)?.music ?? null);
     this.draw();
   }
 
@@ -104,6 +135,10 @@ class Game {
     this.renderer.begin();
     const from = Math.max(0, this.scenes.findLastIndex((s) => s.opaque));
     this.scenes.slice(from).forEach((s) => s.draw(this.renderer, s === this.scene));
+    if (!this.toast) return;
+    const width = textWidth(this.toast.text) + 14;
+    this.renderer.box(WIDTH - width, 0, width, 18);
+    this.renderer.text(this.toast.text, WIDTH - 7, 6, { align: 'right' });
   }
 }
 
@@ -111,9 +146,9 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   const config = await fetchJson('config.json');
   const language = config.defaultLanguage;
-  const [strings, classes, monsters, items, npcs, maps, sprites] = await Promise.all([
+  const [strings, classes, monsters, items, npcs, maps, sprites, music] = await Promise.all([
     fetchJson(`locales/${language}.json`),
-    ...['classes', 'monsters', 'items', 'npcs', 'maps', 'sprites'].map((name) => fetchJson(`data/${name}.json`)),
+    ...['classes', 'monsters', 'items', 'npcs', 'maps', 'sprites', 'music'].map((name) => fetchJson(`data/${name}.json`)),
   ]);
   setStrings(strings);
   document.documentElement.lang = language;
@@ -123,7 +158,7 @@ async function boot() {
   }
 
   const canvas = document.querySelector('canvas');
-  const audio = new Audio();
+  const audio = new Audio(music);
   const renderer = new Renderer(canvas, sprites);
   const input = new Input({ canvas, pad: document.querySelector('#controls'), onGesture: () => audio.unlock() });
   // ?seed=N makes every roll repeatable, ?debug exposes the game object for playtests.
@@ -134,6 +169,8 @@ async function boot() {
   new ResizeObserver(() => renderer.fit()).observe(canvas.parentElement);
   renderer.fit();
   game.push(new TitleScene(game));
+
+  document.addEventListener('visibilitychange', () => audio.setHidden(document.hidden));
 
   let last = performance.now();
   const loop = (now) => {

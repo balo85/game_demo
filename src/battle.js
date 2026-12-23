@@ -11,9 +11,11 @@ const MESSAGE_TIME = 1.5;
 const PANEL_TOP = 92;
 
 export class BattleScene {
-  constructor(game, monsterId, onEnd) {
+  constructor(game, monsterId, onEnd, backgroundId) {
     this.opaque = true;
     this.game = game;
+    this.music = 'battle';
+    this.backgroundId = backgroundId;
     this.onEnd = onEnd;
     this.battle = createBattle(game.world, monsterId);
     const beast = activeBeast(game.hero);
@@ -36,6 +38,7 @@ export class BattleScene {
     this.heroName = t(game.world.cls.nameKey);
     this.companionName = beast && t('ui.msg.ally', { monster: t(this.view.companion.monster.nameKey) });
     this.say(t('ui.msg.appears', { monster: this.enemyName }));
+    if (game.hero.bestiary[monsterId].seen === 1) this.say(t('ui.msg.bestiary_new'));
     this.openMain();
   }
 
@@ -278,18 +281,16 @@ export class BattleScene {
     const { view, battle } = this;
     const { cls } = this.game.world;
     if (this.effect?.crit && this.effect.time < 0.07) r.shake(this.effect.time < 0.035 ? 3 : -3, 1);
-    r.rect(-4, -4, WIDTH + 8, HEIGHT + 8, 3);
-    for (const [cx, cy, w] of [[35, 58, 56], [116, 90, 88]]) {
-      r.rect(cx - w / 2 + 4, cy - 3, w - 8, 1, 2);
-      r.rect(cx - w / 2, cy - 2, w, 4, 2);
-      r.rect(cx - w / 2 + 4, cy + 2, w - 8, 1, 2);
-    }
-
+    r.rect(-4, -4, WIDTH + 8, HEIGHT + 8, 0);
+    r.sprite(this.backgroundId, 0, 0);
+    r.plate(1, 1, 70, 21);
+    r.plate(79, 1, 80, 29);
+    if (view.companion) r.plate(79, 30, 80, 20);
     r.text(this.enemyName, 4, 4);
     r.bar(4, 14, 62, view.enemyHp, battle.enemy.maxHp);
     const enemySprite = r.size(battle.monster.spriteId);
     if (!view.enemyGone && this.visible('enemy')) {
-      r.sprite(battle.monster.spriteId, 15, 59 - enemySprite.height);
+      r.sprite(battle.monster.spriteId, 14, 62 - enemySprite.height);
     }
 
     r.text(this.heroName, 82, 4);
@@ -298,17 +299,17 @@ export class BattleScene {
     r.text(`${view.heroHp}/${view.maxHp}`, 157, 13, { align: 'right' });
     for (let i = 0; i < (cls.resource?.max ?? 0); i++) {
       r.rect(82 + i * 8, 22, 6, 5, 0);
-      if (i >= view.resource) r.rect(83 + i * 8, 23, 4, 3, 3);
+      r.rect(83 + i * 8, 23, 4, 3, i < view.resource ? '#f0a030' : '#a8a090');
     }
     if (view.guard) r.text(`${t('ui.stat.ac', { n: cls.stats.ac + view.guard })}`, 157, 22, { align: 'right' });
     if (view.companion) {
       const { monster, hp } = view.companion;
-      r.text(t(monster.nameKey), 82, 32);
+      r.text(t(monster.nameKey), 82, 33);
       r.bar(82, 42, 40, hp, monster.stats.hp);
       r.text(`${hp}/${monster.stats.hp}`, 157, 41, { align: 'right' });
-      if (this.visible('companion')) r.sprite(monster.spriteId, 78, 91 - r.size(monster.spriteId).height, { flip: true });
+      if (this.visible('companion')) r.sprite(monster.spriteId, 72, 91 - r.size(monster.spriteId).height, { flip: true });
     }
-    if (!view.heroGone && this.visible('hero')) r.sprite(cls.battleSpriteId, 124, 58);
+    if (!view.heroGone && this.visible('hero')) r.sprite(cls.battleSpriteId, 116, PANEL_TOP - r.size(cls.battleSpriteId).height);
 
     this.drawDie(r);
     r.box(0, PANEL_TOP, WIDTH, HEIGHT - PANEL_TOP);
@@ -327,7 +328,7 @@ export class BattleScene {
     const rolling = this.stepTime < ROLL_TIME;
     const bounce = rolling ? Math.abs(Math.sin(this.stepTime * 11)) * 10 * (1 - this.stepTime / ROLL_TIME) : 0;
     const value = rolling ? 1 + (Math.floor(this.stepTime * 24) * 7) % 20 : step.die;
-    r.die(62, Math.round(75 - bounce), value, {
+    r.die(56, Math.round(75 - bounce), value, {
       spin: rolling ? this.stepTime * 9 + 0.01 : 0,
       highlight: !rolling && step.good,
     });

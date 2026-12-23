@@ -119,6 +119,12 @@ $$\text{Roll} = 1\text{d}20 + \text{HP Bonus} + \text{Status Bonus}$$
 - It becomes the active companion if there is none. Otherwise it goes to the Sanctuary.
 - The player picks the active companion, or none, at the Sanctuary.
 
+### Bestiary
+
+- A monster enters the Bestiary the first time it is met in battle. Unknown monsters appear as a silhouette with `???`.
+- Each entry shows picture, type, stats, pact DC and how many times the monster was seen, defeated and tamed.
+- Each entry has three lore pages: habitat, society and a curiosity.
+
 ### Permadeath
 
 - Tamed monsters **can permanently die**.
@@ -134,18 +140,17 @@ Inspired by the Nintendo Game Boy / Game Boy Color era, prioritizing high readab
 - **Resolution & Grid:**
   - Tile size: **16×16 px** (scaled up cleanly using `image-rendering: pixelated` by `3x` or `4x`).
   - Viewport: **160×144 px** logical canvas (10×9 visible tiles), centered in the browser window.
-- **Color Palette (4-Tone Game Boy Classic or Cozy Dark Fantasy):**
-  - `#0f380f` (Deepest Shadow / Text)
-  - `#306230` (Dark Tone / Walls / Borders)
-  - `#8bac0f` (Mid Tone / Grass / UI Background)
-  - `#9bbc0f` (Lightest Highlight / Sky / Dialogue Box)
-    _(Optional GBC mode: 4-color palettes per sprite/biome to distinguish Beasts, Undead, and Constructs visually)._
+- **Color:** Full colour in the bright, outlined style of Game Boy Advance RPGs. All art is original. `data/sprites.json` holds one shared palette and every sprite as rows of palette characters.
+- **Characters:** Overworld characters are 16x22 px and stand taller than their tile. The hero also has a battle back view and a full figure for the character sheet.
 - **Typography:** Crisp bitmap/pixel font (e.g., _Press Start 2P_ or _VT323_), strictly integer-sized.
 - **Battle Screen Layout:**
   - **Top-Left:** Enemy sprite + compact HP bar + Status icon.
   - **Bottom-Right:** Player/Active Monster sprite (back view) + HP/Slot bars.
   - **Bottom Panel (Full Width):** Fixed 2×2 action menu (_Attacca_, _Magia_, _Oggetti_, _Patto/Fuga_) and a 2-line rolling combat log.
-- **Feedback & Juice:** Minimal 1-2 frame screen shake on crits, white sprite flash on damage, and optional 8-bit Web Audio API sound effects.
+- **Character Sheet:** Stats on the left, the hero in the middle with weapon, armor, shield, companion and skill slots around them, and the bag below. The selected slot shows its name and description. Potions can be used from the bag. Equipment is fixed per class and cannot be swapped.
+- **Options:** Game speed (`0.5x`, `1x`, `2x`; shortcut `V`), music on/off and sound effects on/off. Options are stored apart from the save. Speed does not change the music tempo.
+- **Soundtrack:** Original looping tracks for the title, the village, the field and battles, written as notes in `data/music.json` and played with the Web Audio API. Each map names its track.
+- **Feedback & Juice:** Minimal 1-2 frame screen shake on crits, white sprite flash on damage, and 8-bit Web Audio API sound effects.
 
 ---
 
@@ -161,6 +166,11 @@ All human-readable text uses **localization keys** (`nameKey`, `descKey`, `dialo
   "nameKey": "monster.skeleton_warrior.name",
   "type": "undead",
   "spriteId": "spr_skeleton",
+  "iconId": "ico_skeleton",
+  "habitatId": "bg_ruins",
+  "habitatKey": "monster.skeleton_warrior.habitat",
+  "societyKey": "monster.skeleton_warrior.society",
+  "curiosityKey": "monster.skeleton_warrior.curiosity",
   "stats": {
     "hp": 14,
     "ac": 13,

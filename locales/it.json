@@ -19,33 +19,23 @@
     "menu.tame": "Patto",
     "menu.flee": "Fuggi",
     "menu.pause": "Menu",
-    "menu.status": "Stato",
     "menu.save": "Salva",
-    "menu.sound_on": "Suono: sì",
-    "menu.sound_off": "Suono: no",
     "menu.close": "Chiudi",
     "menu.yes": "Sì",
     "menu.no": "No",
     "menu.target": "Su chi?",
     "menu.empty": "Niente da usare.",
-    "menu.status_desc": "Il tuo eroe e le sue creature.",
-    "menu.items_desc": "Usa gli oggetti nello zaino.",
     "menu.save_desc": "Salva la partita. Non c'è salvataggio automatico.",
-    "menu.sound_desc": "Attiva o disattiva i suoni.",
     "menu.close_desc": "Torna a esplorare.",
     "stat.level": "Lv{n}",
     "stat.hp": "PF {hp}/{max}",
     "stat.stamina": "Vigore",
-    "stat.resource": "{name} {n}/{max}",
     "stat.ac": "CA {n}",
-    "stat.attack": "Attacco +{bonus}, {damage}",
     "stat.xp": "PE {xp}/{next}",
     "stat.gold": "{n} monete",
     "stat.gold_short": "{n} mo",
     "stat.count": "x{n}",
     "stat.creatures": "Creature {n}/{max}",
-    "stat.active": "al tuo fianco",
-    "stat.sanctuary": "nel Santuario",
     "msg.saved": "Partita salvata.",
     "msg.save_failed": "Salvataggio non riuscito: il browser blocca la memoria.",
     "msg.appears": "Appare {monster}!",
@@ -101,23 +91,94 @@
     "aria.right": "Destra",
     "aria.confirm": "Conferma",
     "aria.cancel": "Annulla o apri il menu",
-    "aria.screen": "Schermo di gioco"
+    "aria.screen": "Schermo di gioco",
+    "menu.character": "Personaggio",
+    "menu.character_desc": "Statistiche, equipaggiamento, zaino e tecniche.",
+    "menu.bestiary": "Bestiario",
+    "menu.bestiary_desc": "Le creature che hai incontrato.",
+    "menu.options": "Opzioni",
+    "menu.options_desc": "Velocità, musica e suoni.",
+    "menu.speed": "Velocità",
+    "menu.speed_desc": "Velocità del gioco. Tasto rapido: V, anche in battaglia.",
+    "menu.music": "Musica",
+    "menu.music_desc": "Attiva o disattiva la colonna sonora.",
+    "menu.sound": "Suoni",
+    "menu.sound_desc": "Attiva o disattiva gli effetti sonori.",
+    "menu.speed_value": "{n}x",
+    "stat.str": "For",
+    "stat.int": "Int",
+    "stat.wis": "Sag",
+    "stat.con": "Cos",
+    "stat.attack_short": "Att+{bonus}",
+    "stat.attack_full": "Att +{bonus} {damage}",
+    "stat.tame_dc": "Patto CD {n}",
+    "stat.hp_max": "PF {n}",
+    "stat.seen": "Visti {n}",
+    "stat.defeated": "Vinti {n}",
+    "stat.tamed": "Patti {n}",
+    "stat.found": "Trovate {n}/{max}",
+    "stat.unknown": "???",
+    "stat.number": "N.{n} {name}",
+    "sheet.empty": "Vuoto",
+    "sheet.empty_desc": "Qui c'è posto per un altro oggetto.",
+    "sheet.companion_none": "Nessun compagno",
+    "sheet.companion_none_desc": "Stringi un patto o visita il Santuario.",
+    "sheet.companion_desc": "PF {hp}/{max}. Creature {n}/{cap}. Invio: apri la scheda.",
+    "bestiary.habitat": "Habitat",
+    "bestiary.society": "Società",
+    "bestiary.curiosity": "Curiosità",
+    "bestiary.unknown_desc": "Creatura non ancora incontrata.",
+    "msg.bestiary_new": "Nuova creatura nel Bestiario!"
   },
-  "type": { "beast": "Bestia", "undead": "Non morto", "construct": "Costrutto", "elemental": "Elementale" },
-  "class": { "warrior": { "name": "Guerriero" } },
+  "type": {
+    "beast": "Bestia",
+    "undead": "Non morto",
+    "construct": "Costrutto",
+    "elemental": "Elementale"
+  },
+  "class": {
+    "warrior": {
+      "name": "Guerriero"
+    }
+  },
   "skill": {
-    "power_strike": { "name": "Colpo Potente", "desc": "Raddoppia i dadi di danno. Costa 1 Vigore." },
-    "guard": { "name": "Guardia", "desc": "+2 CA fino al tuo prossimo turno. Gratis." }
+    "power_strike": {
+      "name": "Colpo Potente",
+      "desc": "Raddoppia i dadi di danno. Costa 1 Vigore."
+    },
+    "guard": {
+      "name": "Guardia",
+      "desc": "+2 CA fino al tuo prossimo turno. Gratis."
+    }
   },
-  "monster": { "wolf": { "name": "Lupo" }, "boar": { "name": "Cinghiale" } },
+  "monster": {
+    "wolf": {
+      "name": "Lupo",
+      "habitat": "Foreste, montagne e tundra. Nei dintorni del villaggio caccia nell'erba alta, dove può avvicinarsi senza essere visto.",
+      "society": "Il branco è una famiglia: due genitori e i figli di annate diverse. Cacciano, giocano e crescono i cuccioli insieme.",
+      "curiosity": "Ulula per ritrovare il branco. In terreno aperto un ululato si può sentire a oltre 10 km di distanza."
+    },
+    "boar": {
+      "name": "Cinghiale",
+      "habitat": "Boschi di querce e macchia fitta, sempre vicino all'acqua. Scava il terreno col muso in cerca di ghiande e radici.",
+      "society": "Le femmine vivono in gruppo con i piccoli. I maschi adulti stanno da soli e si uniscono al gruppo in inverno.",
+      "curiosity": "I cuccioli nascono a strisce per nascondersi nel bosco. Gli adulti si rotolano nel fango contro i parassiti."
+    }
+  },
   "item": {
-    "potion_minor": { "name": "Pozione", "desc": "Recupera 2d4+2 PF a te o alla tua creatura." },
+    "potion_minor": {
+      "name": "Pozione",
+      "desc": "Recupera 2d4+2 PF a te o alla tua creatura."
+    },
     "binding_rune": {
       "name": "Runa del Patto",
       "desc": "Vincola una creatura ferita che puoi domare."
     }
   },
-  "map": { "village_hub": "Villaggio", "tall_grass": "Erba Alta" },
+  "map": {
+    "village_hub": "Villaggio",
+    "tall_grass": "Erba Alta"
+  },
   "npc": {
     "innkeeper": {
       "name": "Marta l'Ostessa",
@@ -134,6 +195,20 @@
       "greeting": "Chi vuoi portare con te?",
       "empty": "Il Santuario è vuoto. Le bestie ferite accettano un patto più facilmente.",
       "farewell": "Trattale bene: non hanno una seconda vita."
+    }
+  },
+  "equipment": {
+    "long_sword": {
+      "name": "Spada lunga",
+      "desc": "La tua arma. Attacco +{bonus}, danni {damage}."
+    },
+    "chain_mail": {
+      "name": "Cotta di maglia",
+      "desc": "Con lo scudo ti dà CA {ac}."
+    },
+    "shield": {
+      "name": "Scudo araldico",
+      "desc": "Con la cotta ti dà CA {ac}."
     }
   }
 }

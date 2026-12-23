@@ -1,6 +1,44 @@
-export const SAVE_VERSION = 1;
+export const SAVE_VERSION = 2;
 const KEY = 'd20-taming.save';
+const SETTINGS_KEY = 'd20-taming.settings';
 const BACKUP_KEY = `${KEY}.bak`;
+
+// Each entry turns a save of that version into the next one.
+const MIGRATIONS = {
+  1: ({ hero, ...rest }) => {
+    const bestiary = {};
+    for (const { monsterId } of hero.beasts) {
+      bestiary[monsterId] ??= { seen: 0, defeated: 0, tamed: 0 };
+      bestiary[monsterId].seen += 1;
+      bestiary[monsterId].tamed += 1;
+    }
+    return { ...rest, hero: { ...hero, bestiary } };
+  },
+};
+
+export const SPEEDS = [0.5, 1, 2];
+const DEFAULT_SETTINGS = { speed: 1, music: true, sound: true };
+
+export function loadSettings(store) {
+  try {
+    const saved = JSON.parse(store.getItem(SETTINGS_KEY)) ?? {};
+    return {
+      speed: SPEEDS.includes(saved.speed) ? saved.speed : DEFAULT_SETTINGS.speed,
+      music: saved.music ?? DEFAULT_SETTINGS.music,
+      sound: saved.sound ?? DEFAULT_SETTINGS.sound,
+    };
+  } catch {
+    return { ...DEFAULT_SETTINGS };
+  }
+}
+
+export function saveSettings(store, settings) {
+  try {
+    store.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  } catch {
+    // Settings still apply for this session when storage is blocked.
+  }
+}
 
 export function save(store, state) {
   try {
@@ -15,9 +53,13 @@ export function save(store, state) {
 
 function parse(raw) {
   try {
-    const data = JSON.parse(raw);
+    let data = JSON.parse(raw);
     if (!Number.isInteger(data?.version)) return { status: 'corrupt' };
     if (data.version > SAVE_VERSION) return { status: 'newer' };
+    while (data.version < SAVE_VERSION) {
+      const version = data.version + 1;
+      data = { ...MIGRATIONS[data.version](data), version };
+    }
     return { status: 'ok', data };
   } catch {
     return { status: 'corrupt' };
@@ -55,6 +97,9 @@ export function createValidator({ classes, monsters, items, maps, isWalkable }) 
         Object.entries(hero.items).every(([id, n]) => id in items && count(n)) &&
         hero.beasts.every((b) => count(b.uid) && b.monsterId in monsters && count(b.hp)) &&
         (hero.activeUid === null || hero.beasts.some((b) => b.uid === hero.activeUid)) &&
+        Object.entries(hero.bestiary).every(([id, e]) => (
+          id in monsters && [e.seen, e.defeated, e.tamed].every(count)
+        )) &&
         position.mapId in maps &&
         ['up', 'down', 'left', 'right'].includes(position.facing) &&
         isWalkable(position.mapId, position.x, position.y)

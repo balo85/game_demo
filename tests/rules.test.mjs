@@ -160,3 +160,16 @@ test('encounters respect the chance and the weights', () => {
   assert.equal(rules.rollEncounter(script(0.14, 0.59), 0.15, table), 'wolf');
   assert.equal(rules.rollEncounter(script(0.14, 0.61), 0.15, table), 'boar');
 });
+
+test('the bestiary counts creatures seen, defeated and tamed', () => {
+  const w = world();
+  rules.createBattle(w, 'boar');
+  const won = rules.createBattle(w, 'wolf');
+  won.enemy.hp = 1;
+  rules.takeTurn(won, { type: 'attack' }, script(d(20, 15), d(8, 1), 0.9));
+  rules.takeTurn(rules.createBattle(w, 'wolf'), { type: 'item', id: 'binding_rune' }, script(d(20, 19)));
+  assert.deepEqual(w.hero.bestiary, {
+    boar: { seen: 1, defeated: 0, tamed: 0 },
+    wolf: { seen: 2, defeated: 1, tamed: 1 },
+  });
+});

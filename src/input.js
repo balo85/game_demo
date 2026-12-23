@@ -5,6 +5,7 @@ const KEYS = {
   ArrowRight: 'right', KeyD: 'right',
   Enter: 'a', NumpadEnter: 'a', Space: 'a', KeyZ: 'a',
   Escape: 'b', KeyX: 'b', Backspace: 'b',
+  KeyV: 'speed',
 };
 const DIRECTIONS = ['up', 'down', 'left', 'right'];
 
